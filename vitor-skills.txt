@@ -1,0 +1,14 @@
+# Skills do repositório do Vitor (03s9/agents-and-skills-and-whatever-more) que eu uso.
+# Uma por linha. O scripts/sync-vitor.sh atualiza o repo dele e liga só estas no ~/.claude/skills.
+# Para adicionar outra: escreva o nome da pasta (como está em skills/ no repo dele) e rode o script.
+
+# Sites e interface
+ui-ux-pro-max
+web-design-guidelines
+react-best-practices
+
+# Planejamento (fase 1 do PIPELINE_SAAS dele)
+grill-me
+
+# Dados: SQL e Python (combina com o plano de estudos)
+data-backend-python-sql

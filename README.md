@@ -113,4 +113,17 @@ Use a skill encerrar-sessao.
 | Modelos locais 32B (Ollama) | Fora por enquanto: hardware dele é outro e ele mesmo desaconselhou o Ollama |
 | Auto-fix no CI com API paga | Fora: custo e commit sem revisão |
 | REPO_MAP gerado por script | Depois, quando algum projeto tiver dezenas de arquivos |
-| Motor de UI/UX | Fora: não é o foco agora |
+| Motor de UI/UX | Dentro, pelo `sync-vitor.sh` (ver abaixo) |
+| Regras globais, hooks e fluxo que commita/abre PR sozinho | Fora do sync: mudam o comportamento dos agentes e conflitam com as travas de Git. Reviso e adoto à mão |
+
+## Atualizar as skills do Vitor
+
+Algumas skills vêm direto do repositório dele (`03s9/agents-and-skills-and-whatever-more`), listadas em `vitor-skills.txt`. Quando ele avisar que atualizou:
+
+```bash
+./scripts/sync-vitor.sh
+```
+
+O script clona ou atualiza o repo dele em `~/vitor-skills`, liga em `~/.claude/skills` só as skills da lista, não sobrescreve skill minha com o mesmo nome e mostra os commits novos. Se mudaram regras, hooks ou docs, ele só avisa: isso eu reviso antes de adotar.
+
+Para usar mais uma skill dele: adicione o nome em `vitor-skills.txt` e rode o script de novo. Para parar de usar: apague a linha e rode de novo.
