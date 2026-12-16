@@ -15,6 +15,11 @@ agentes devem abrir o arquivo quando a tarefa combinar:
    Se o projeto usar `docs/PROJECT_STATUS.md`, ele é o equivalente do HANDOFF.
 3. `git status` e `git branch --show-current`. Na `main`: PARE e crie branch.
 4. Confira o estado real (branch, migrations, env, deploy) antes de mudar. Estado real vence resumo.
+5. Se o HANDOFF ou o PROJECT_STATUS citar PR "aguardando merge", confira com
+   `gh pr view <n> --json state`. Se `MERGED`: `git switch main && git pull --ff-only`, crie a
+   branch da tarefa a partir da `main` atualizada e corrija o status ("PR #n mergeado") junto
+   com a próxima mudança, sem PR só para isso. Se ainda `OPEN`: avise o Danilo antes de
+   começar algo que dependa dele.
 
 ## 2. Git — Human-in-the-loop (inegociável)
 - PROIBIDO `git commit`, `git push`, `merge`, `rebase`, `reset --hard` ou `push --force` sem
@@ -54,5 +59,6 @@ agentes devem abrir o arquivo quando a tarefa combinar:
 
 ## 7. Encerramento de cada sessão
 - Sobrescreva `.ai-memory/HANDOFF.md` (≤ 15 linhas) ou atualize `docs/PROJECT_STATUS.md`.
+- Se parou esperando o Danilo fazer merge, registre ali: "PR #n aguardando merge do Danilo".
 - Decisão ou lição nova → 1 linha em `.ai-memory/KNOWLEDGE_GRAPH.md`: `- [Tema] -> regra`.
 - Apague arquivos `.md` temporários (planos, rascunhos) depois de consolidar o que importa.
